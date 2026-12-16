@@ -17,14 +17,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y busybox python3 nodejs
-      - name: Check shell syntax and package defaults
+      - name: Check shell syntax, JSON files, and package defaults
         run: |
           sh -n root/usr/libexec/rpcd/ponstatus
+          sh -n root/etc/uci-defaults/90-ponstatus
           sh -n tests/run.sh
           sh -n install.sh
           test -x root/usr/libexec/rpcd/ponstatus
           grep -q "option user 'root'" root/etc/config/ponstatus
-      - name: Check LuCI JavaScript syntax
+          python3 -m json.tool root/usr/share/luci/menu.d/luci-app-ponstatus.json >/dev/null
+          python3 -m json.tool root/usr/share/rpcd/acl.d/luci-app-ponstatus.json >/dev/null
+      - name: Run LuCI JavaScript syntax and unit tests
         run: |
           node - <<'NODE'
           const fs = require('fs');
@@ -37,5 +40,6 @@ jobs:
             console.log('Syntax OK:', file);
           }
           NODE
+          node tests/test_ui.js
       - name: Run mock ONT regression suite
         run: sh tests/run.sh

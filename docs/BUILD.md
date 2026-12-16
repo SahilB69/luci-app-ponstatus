@@ -27,12 +27,14 @@ For another OpenWrt release or target, build with the matching SDK instead of in
 
 ## Regression tests
 
-On Linux with BusyBox and Python 3 installed, run:
+On Linux with BusyBox, Python 3, and Node.js installed, run:
 
 ```sh
 sh -n root/usr/libexec/rpcd/ponstatus
+sh -n root/etc/uci-defaults/90-ponstatus
 sh -n install.sh
 sh tests/run.sh
+node tests/test_ui.js
 ```
 
 The test suite uses a mock Telnet ONT. It checks common reading, cache, concurrency and connection-error behavior, but does not replace testing on a real ONT.

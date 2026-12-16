@@ -14,14 +14,22 @@ define Package/luci-app-ponstatus/conffiles
 /etc/config/ponstatus
 endef
 
-# Register the new rpcd ubus object immediately after package installation.
+# Secure config permissions, clear LuCI caches, and register the rpcd ubus object.
 define Package/luci-app-ponstatus/postinst
 #!/bin/sh
 if [ -z "${IPKG_INSTROOT}" ]; then
-	chmod 600 /etc/config/ponstatus
-	rm -f /tmp/luci-indexcache /tmp/luci-modulecache
-	rm -rf /tmp/ponstatus
-	/etc/init.d/rpcd restart
+	[ -f /etc/config/ponstatus ] && chmod 600 /etc/config/ponstatus
+	rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache /tmp/ponstatus
+	[ -x /etc/init.d/rpcd ] && /etc/init.d/rpcd restart
+fi
+exit 0
+endef
+
+define Package/luci-app-ponstatus/postrm
+#!/bin/sh
+if [ -z "${IPKG_INSTROOT}" ]; then
+	rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache /tmp/ponstatus
+	[ -x /etc/init.d/rpcd ] && /etc/init.d/rpcd restart
 fi
 exit 0
 endef
