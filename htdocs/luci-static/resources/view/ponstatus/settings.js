@@ -10,20 +10,20 @@ function formatReading(value, decimals) {
 
 return view.extend({
 	render: function () {
-		var m = new form.Map('ponstatus', _('PON Status: ONT connection'),
+		var m = new form.Map('ponstatus', _('PON Status — ONT Connection'),
 			_('Telnet credentials used to read optical module diagnostics from the ONT. ' +
-			  'Ensure the router can reach the ONT management address (for example over a dedicated management interface).'));
+			  'Ensure the router has a route to the ONT management address.'));
 		var s = m.section(form.NamedSection, 'main', 'ponstatus');
 		var o;
 
-		o = s.option(form.Value, 'host', _('ONT address'),
+		o = s.option(form.Value, 'host', _('ONT Address'),
 			_('IPv4/IPv6 address or hostname of the ONT Telnet service.'));
 		o.datatype = 'host';
 		o.default = '192.168.1.1';
 		o.placeholder = '192.168.1.1';
 		o.rmempty = false;
 
-		o = s.option(form.Value, 'port', _('Telnet port'),
+		o = s.option(form.Value, 'port', _('Telnet Port'),
 			_('TCP port for the ONT Telnet management interface.'));
 		o.datatype = 'port';
 		o.default = '23';
@@ -31,7 +31,7 @@ return view.extend({
 		o.rmempty = false;
 
 		o = s.option(form.Value, 'user', _('Username'),
-			_('ONT Telnet login username (typically root).'));
+			_('ONT Telnet login username, typically root.'));
 		o.default = 'root';
 		o.placeholder = 'root';
 		o.rmempty = false;
@@ -41,8 +41,8 @@ return view.extend({
 		o.password = true;
 		o.rmempty = true;
 
-		o = s.option(form.Button, '_test', _('Connection test'));
-		o.inputtitle = _('Test connection');
+		o = s.option(form.Button, '_test', _('Connection Test'));
+		o.inputtitle = _('Test Connection');
 		o.inputstyle = 'action';
 		o.description = _('Tests the saved settings. Select "Save & Apply" first if you modified any fields.');
 		o.onclick = function () {
