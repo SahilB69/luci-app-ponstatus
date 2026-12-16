@@ -11,12 +11,19 @@ permissions:
 jobs:
   backend-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Install test dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y busybox python3 nodejs
+          pkgs=""
+          command -v busybox >/dev/null 2>&1 || pkgs="$pkgs busybox"
+          command -v python3 >/dev/null 2>&1 || pkgs="$pkgs python3"
+          command -v node >/dev/null 2>&1 || pkgs="$pkgs nodejs"
+          if [ -n "$pkgs" ]; then
+            sudo apt-get update -o Acquire::ForceIPv4=true -o Acquire::http::Timeout=15
+            sudo apt-get install -y --no-install-recommends -o Acquire::ForceIPv4=true -o Acquire::http::Timeout=15 $pkgs
+          fi
       - name: Check shell syntax, JSON files, and package defaults
         run: |
           sh -n root/usr/libexec/rpcd/ponstatus
