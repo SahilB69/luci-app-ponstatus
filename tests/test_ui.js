@@ -206,7 +206,7 @@ async function run() {
 	await head.children[2].attrs.click();
 	assert.strictEqual(rxCard.children[1].children[0].textContent, '-27.21');
 
-	/* Rx power under -28.5 dBm should be critical (Too low) */
+	/* Rx power between -30.5 and -28.5 dBm should warn (Low) */
 	rpcResponseRef.current = () => Promise.resolve({
 		ok: true,
 		age: 0,
@@ -214,7 +214,21 @@ async function run() {
 		voltage: 3.3,
 		bias_current: 10,
 		tx_power: 2.0,
-		rx_power: -28.51
+		rx_power: -29.0
+	});
+	await pollCallbacks[0].fn();
+	assert.ok(rxCard.className.includes('lvl-warn'));
+	assert.strictEqual(rxCard.children[0].children[2].textContent, 'Low');
+
+	/* Rx power under -30.5 dBm should be critical (Too low) */
+	rpcResponseRef.current = () => Promise.resolve({
+		ok: true,
+		age: 0,
+		temperature: 40.0,
+		voltage: 3.3,
+		bias_current: 10,
+		tx_power: 2.0,
+		rx_power: -30.51
 	});
 	await pollCallbacks[0].fn();
 	assert.ok(rxCard.className.includes('lvl-crit'));

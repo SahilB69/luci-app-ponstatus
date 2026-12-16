@@ -31,7 +31,8 @@ var METRICS = [
 		icon: icon('<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>'),
 		none: { level: 'crit', label: _('No light') },
 		zones: [
-			[ -Infinity, -28.5, 'crit', _('Too low') ],
+			[ -Infinity, -30.5, 'crit', _('Too low') ],
+			[ -30.5, -28.5, 'warn', _('Low') ],
 			[ -28.5, -8, 'ok', _('Good') ],
 			[ -8, Infinity, 'crit', _('Too high') ]
 		]
