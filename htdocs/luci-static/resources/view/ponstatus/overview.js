@@ -282,7 +282,7 @@ return view.extend({
 		var button = E('button', {
 			'class': 'cbi-button cbi-button-action',
 			'type': 'button',
-			'click': function () { update(true); }
+			'click': function () { return update(true); }
 		}, _('Refresh'));
 		note.hidden = true;
 
