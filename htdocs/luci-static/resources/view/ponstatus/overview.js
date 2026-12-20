@@ -241,6 +241,7 @@ var CSS = [
 	'.pon-btn-primary { background: #0d9488 !important; border: 1px solid #0f766e !important; color: #fff !important; }',
 	'.pon-btn-primary:hover:not(:disabled) { background: #0f766e !important; }',
 	'.pon-btn:disabled { opacity: .55; cursor: not-allowed; }',
+	'.pon-btn:focus-visible { outline: 2px solid var(--pon-accent); outline-offset: 2px; }',
 	'.pon-note {',
 	'  margin: 0 0 16px;',
 	'  padding: 10px 14px;',
@@ -566,13 +567,21 @@ return view.extend({
 			if (!document.hidden)
 				paintStatus();
 		}, 1000);
-		window.addEventListener('pagehide', function () { window.clearInterval(ticker); });
-		document.addEventListener('visibilitychange', function () {
+		function onVisibility() {
+			if (wasMounted && typeof pill.isConnected === 'boolean' && !pill.isConnected) {
+				document.removeEventListener('visibilitychange', onVisibility);
+				return;
+			}
 			if (!document.hidden) {
 				paintStatus();
 				update(false);
 			}
+		}
+		window.addEventListener('pagehide', function () {
+			window.clearInterval(ticker);
+			document.removeEventListener('visibilitychange', onVisibility);
 		});
+		document.addEventListener('visibilitychange', onVisibility);
 
 		return E('div', { 'class': 'cbi-map pon ' + (isDark ? 'pon-dark' : 'pon-light') }, [
 			E('style', CSS),
