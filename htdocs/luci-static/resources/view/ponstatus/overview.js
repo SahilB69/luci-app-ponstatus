@@ -7,14 +7,14 @@ var POLL_SECONDS = 10;
 var STALE_AFTER = 30;
 var RANK = { na: 0, ok: 1, warn: 2, crit: 3 };
 var TINT = {
-	ok: 'rgba(34, 197, 94, .32)',
-	warn: 'rgba(245, 158, 11, .34)',
-	crit: 'rgba(244, 63, 94, .34)',
-	na: 'rgba(148, 163, 184, .2)'
+	ok: 'rgba(148, 163, 184, .22)',
+	warn: 'rgba(245, 158, 11, .35)',
+	crit: 'rgba(244, 63, 94, .35)',
+	na: 'rgba(148, 163, 184, .14)'
 };
 
 function icon(paths) {
-	return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" ' +
+	return '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
 		'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
 		paths + '</svg>';
 }
@@ -149,18 +149,14 @@ var CSS = [
 	'}',
 	'.pon.pon-dark {',
 	'  --pon-text: #f8fafc;',
-	'  --pon-text-sec: #e2e8f0;',
 	'  --pon-muted: #94a3b8;',
 	'  --pon-subtle: #64748b;',
 	'  --pon-surface: rgba(15, 23, 42, .42);',
-	'  --pon-pill-bg: rgba(255, 255, 255, .06);',
 	'  --pon-line: rgba(255, 255, 255, .12);',
 	'  --pon-line-hover: rgba(255, 255, 255, .22);',
 	'  --pon-line-soft: rgba(255, 255, 255, .07);',
 	'  --pon-marker-ring: #0f172a;',
 	'  --pon-accent: #38bdf8;',
-	'  --pon-accent-bg: rgba(56, 189, 248, .13);',
-	'  --pon-accent-border: rgba(56, 189, 248, .34);',
 	'  --pon-ok: #4ade80;',
 	'  --pon-ok-bg: rgba(74, 222, 128, .13);',
 	'  --pon-warn: #fbbf24;',
@@ -172,18 +168,14 @@ var CSS = [
 	'}',
 	'.pon.pon-light {',
 	'  --pon-text: #0f172a;',
-	'  --pon-text-sec: #1e293b;',
 	'  --pon-muted: #475569;',
 	'  --pon-subtle: #64748b;',
 	'  --pon-surface: #ffffff;',
-	'  --pon-pill-bg: #f8fafc;',
 	'  --pon-line: #e2e8f0;',
 	'  --pon-line-hover: #cbd5e1;',
 	'  --pon-line-soft: #f1f5f9;',
 	'  --pon-marker-ring: #ffffff;',
 	'  --pon-accent: #0284c7;',
-	'  --pon-accent-bg: rgba(2, 132, 199, .09);',
-	'  --pon-accent-border: rgba(2, 132, 199, .28);',
 	'  --pon-ok: #16a34a;',
 	'  --pon-ok-bg: rgba(22, 163, 74, .1);',
 	'  --pon-warn: #d97706;',
@@ -193,44 +185,18 @@ var CSS = [
 	'  --pon-na: #64748b;',
 	'  --pon-na-bg: #f1f5f9;',
 	'}',
-	'.pon-title-bar {',
-	'  display: flex;',
-	'  justify-content: space-between;',
-	'  align-items: center;',
-	'  flex-wrap: wrap;',
-	'  gap: 8px 14px;',
-	'  padding-bottom: 12px;',
-	'  margin-bottom: 14px;',
-	'  border-bottom: 1px solid var(--pon-line-soft);',
-	'}',
-	'.pon-title-bar h2 {',
-	'  margin: 0;',
-	'  font-size: 22px;',
-	'  font-weight: 700;',
-	'  color: var(--pon-text);',
-	'  display: inline-flex;',
-	'  align-items: center;',
-	'  gap: 10px;',
-	'}',
-	'.pon-badge {',
-	'  font-size: 12px;',
-	'  font-weight: 600;',
-	'  color: var(--pon-accent);',
-	'  background: var(--pon-accent-bg);',
-	'  border: 1px solid var(--pon-accent-border);',
-	'  padding: 3px 9px;',
-	'  border-radius: var(--pon-radius-md);',
-	'  line-height: 1.4;',
-	'}',
-	'.pon-descr { font-size: 13px; color: var(--pon-muted); margin-top: 2px; }',
+	'.pon-title-bar { margin-bottom: 12px; }',
+	'.pon-title-bar h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--pon-text); }',
 	'.pon-head {',
 	'  display: flex;',
 	'  flex-wrap: wrap;',
 	'  align-items: center;',
 	'  gap: 10px 12px;',
+	'  padding-bottom: 14px;',
 	'  margin-bottom: 16px;',
+	'  border-bottom: 1px solid var(--pon-line-soft);',
 	'}',
-	'.pon-head .pon-grow { flex: 1; min-width: 10em; }',
+	'.pon-head .pon-grow { flex: 1; min-width: 8em; }',
 	'.pon-pill {',
 	'  display: inline-flex;',
 	'  align-items: center;',
@@ -274,8 +240,6 @@ var CSS = [
 	'}',
 	'.pon-btn-primary { background: #0284c7 !important; border: 1px solid #0369a1 !important; color: #fff !important; }',
 	'.pon-btn-primary:hover:not(:disabled) { background: #0369a1 !important; }',
-	'.pon-btn-neutral { background: var(--pon-pill-bg) !important; border: 1px solid var(--pon-line) !important; color: var(--pon-text-sec) !important; }',
-	'.pon-btn-neutral:hover { border-color: var(--pon-line-hover) !important; }',
 	'.pon-btn:disabled { opacity: .55; cursor: not-allowed; }',
 	'.pon-note {',
 	'  margin: 0 0 16px;',
@@ -288,102 +252,72 @@ var CSS = [
 	'}',
 	'.pon-note.crit { border-color: var(--pon-crit); background: var(--pon-crit-bg); }',
 	'.pon-note a { color: var(--pon-accent); font-weight: 600; }',
-	'.pon-summary {',
-	'  display: grid;',
-	'  grid-template-columns: repeat(3, minmax(0, 1fr));',
-	'  gap: 14px;',
-	'  margin-bottom: 16px;',
-	'}',
-	'.pon-sum-card {',
-	'  background: var(--pon-surface);',
-	'  border: 1px solid var(--pon-line);',
-	'  border-radius: var(--pon-radius-lg);',
-	'  padding: 12px 16px;',
-	'  display: flex;',
-	'  align-items: center;',
-	'  justify-content: space-between;',
-	'  gap: 12px;',
-	'}',
-	'.pon-sum-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--pon-muted); }',
-	'.pon-sum-sub { font-size: 11.5px; color: var(--pon-subtle); margin-top: 2px; }',
-	'.pon-sum-val { font-size: 15px; font-weight: 700; font-family: var(--pon-mono); color: var(--pon-text); text-align: right; font-variant-numeric: tabular-nums; }',
-	'.pon-sum-val.ok { color: var(--pon-ok); }',
-	'.pon-sum-val.warn { color: var(--pon-warn); }',
-	'.pon-sum-val.crit { color: var(--pon-crit); }',
-	'.pon-sum-val.accent { color: var(--pon-accent); }',
 	'.pon-grid {',
 	'  display: grid;',
-	'  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));',
-	'  gap: 14px;',
+	'  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));',
+	'  gap: 12px;',
 	'}',
 	'.pon-card {',
+	'  min-width: 0;',
 	'  border: 1px solid var(--pon-line);',
 	'  border-radius: var(--pon-radius-lg);',
-	'  padding: 15px 16px 14px;',
+	'  padding: 14px 16px;',
 	'  background: var(--pon-surface);',
 	'  transition: opacity .25s ease, border-color .2s ease;',
 	'}',
 	'.pon-card:hover { border-color: var(--pon-line-hover); }',
-	'.pon-top { display: flex; align-items: center; gap: 10px; }',
+	'.pon-card.lvl-warn { border-color: rgba(245, 158, 11, .35); }',
+	'.pon-card.lvl-crit { border-color: rgba(244, 63, 94, .4); }',
+	'.pon-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }',
 	'.pon-ico {',
-	'  width: 36px;',
-	'  height: 36px;',
-	'  border-radius: 9px;',
 	'  display: inline-flex;',
 	'  align-items: center;',
 	'  justify-content: center;',
 	'  flex-shrink: 0;',
-	'  color: var(--pon-na);',
-	'  background: var(--pon-na-bg);',
-	'  border: 1px solid var(--pon-line);',
+	'  color: var(--pon-muted);',
 	'}',
-	'.pon-title { font-size: 13.5px; font-weight: 600; color: var(--pon-text); flex: 1; }',
+	'.pon-title { font-size: 13px; font-weight: 600; color: var(--pon-muted); flex: 1; overflow-wrap: break-word; }',
 	'.pon-chip {',
 	'  font-size: 11px;',
-	'  font-weight: 700;',
-	'  padding: 2px 8px;',
+	'  font-weight: 600;',
+	'  padding: 2px 7px;',
 	'  border-radius: var(--pon-radius-md);',
 	'  color: var(--pon-na);',
 	'  background: var(--pon-na-bg);',
 	'  white-space: nowrap;',
 	'}',
 	'.pon-chip:empty { display: none; }',
-	'.pon-value { margin: 14px 0 4px; line-height: 1.15; white-space: nowrap; }',
+	'.pon-value { margin: 10px 0 10px; line-height: 1.15; white-space: nowrap; }',
 	'.pon-num { font-size: 24px; font-weight: 700; color: var(--pon-text); font-family: var(--pon-mono); font-variant-numeric: tabular-nums; }',
-	'.pon-unit { font-size: 12.5px; color: var(--pon-muted); margin-left: 5px; font-weight: 600; }',
-	'.pon-bar { position: relative; height: 7px; border-radius: 99px; margin: 12px 0 6px; }',
+	'.pon-unit { font-size: 12.5px; color: var(--pon-muted); margin-left: 5px; font-weight: 500; }',
+	'.pon-bar { position: relative; height: 4px; border-radius: 99px; margin: 0 0 5px; }',
 	'.pon-mark {',
 	'  position: absolute;',
 	'  top: 50%;',
-	'  width: 14px;',
-	'  height: 14px;',
-	'  margin: -7px 0 0 -7px;',
+	'  width: 10px;',
+	'  height: 10px;',
+	'  margin: -5px 0 0 -5px;',
 	'  border-radius: 50%;',
 	'  background: var(--pon-na);',
 	'  border: 2px solid var(--pon-marker-ring);',
-	'  box-shadow: 0 0 0 1px rgba(0, 0, 0, .28);',
+	'  box-shadow: 0 0 0 1px rgba(0, 0, 0, .2);',
 	'  transition: left .4s ease, background .2s ease;',
 	'}',
 	'.pon-scale {',
 	'  display: flex;',
 	'  justify-content: space-between;',
-	'  gap: 4px;',
 	'  font-size: 10.5px;',
 	'  color: var(--pon-subtle);',
 	'  font-family: var(--pon-mono);',
 	'  font-variant-numeric: tabular-nums;',
 	'}',
-	'.pon-scale-safe { color: var(--pon-muted); }',
-	'.pon-hint { font-size: 12px; color: var(--pon-muted); margin-top: 8px; }',
-	'.lvl-ok .pon-num { color: var(--pon-ok); }',
 	'.lvl-warn .pon-num { color: var(--pon-warn); }',
 	'.lvl-crit .pon-num { color: var(--pon-crit); }',
-	'.lvl-ok .pon-mark { background: var(--pon-ok); }',
+	'.lvl-ok .pon-mark { background: var(--pon-accent); }',
 	'.lvl-warn .pon-mark { background: var(--pon-warn); }',
 	'.lvl-crit .pon-mark { background: var(--pon-crit); }',
-	'.lvl-ok .pon-ico { color: var(--pon-ok); background: var(--pon-ok-bg); border-color: transparent; }',
-	'.lvl-warn .pon-ico { color: var(--pon-warn); background: var(--pon-warn-bg); border-color: transparent; }',
-	'.lvl-crit .pon-ico { color: var(--pon-crit); background: var(--pon-crit-bg); border-color: transparent; }',
+	'.lvl-warn .pon-ico { color: var(--pon-warn); }',
+	'.lvl-crit .pon-ico { color: var(--pon-crit); }',
 	'.lvl-ok .pon-chip { color: var(--pon-ok); background: var(--pon-ok-bg); }',
 	'.lvl-warn .pon-chip { color: var(--pon-warn); background: var(--pon-warn-bg); }',
 	'.lvl-crit .pon-chip { color: var(--pon-crit); background: var(--pon-crit-bg); }',
@@ -391,7 +325,7 @@ var CSS = [
 	'.pon-card.loading .pon-num { opacity: .3; animation: pon-pulse 1.2s ease-in-out infinite; }',
 	'.pon-grid.offline .pon-card.loading .pon-num { animation: none; }',
 	'@keyframes pon-pulse { 50% { opacity: .65; } }',
-	'@media (max-width: 780px) { .pon-summary { grid-template-columns: 1fr; } }',
+	'@media (max-width: 480px) { .pon-grid { grid-template-columns: 1fr; } }',
 	'@media (prefers-reduced-motion: reduce) {',
 	'  .pon * { animation: none !important; transition: none !important; }',
 	'}'
@@ -464,39 +398,7 @@ return view.extend({
 			'type': 'button',
 			'click': function () { return update(true); }
 		}, _('Refresh'));
-		var settingsLink = E('a', {
-			'class': 'btn pon-btn pon-btn-neutral',
-			'href': L.url('admin/status/ponstatus/settings')
-		}, _('Settings'));
 		note.hidden = true;
-
-		var sumLinkVal = E('div', { 'class': 'pon-sum-val' }, '--');
-		var sumMarginVal = E('div', { 'class': 'pon-sum-val' }, '--');
-		var sumHealthVal = E('div', { 'class': 'pon-sum-val' }, '--');
-
-		var summary = E('div', { 'class': 'pon-summary' }, [
-			E('div', { 'class': 'pon-sum-card' }, [
-				E('div', {}, [
-					E('div', { 'class': 'pon-sum-label' }, _('Optical Link')),
-					E('div', { 'class': 'pon-sum-sub' }, _('Fiber Rx carrier'))
-				]),
-				sumLinkVal
-			]),
-			E('div', { 'class': 'pon-sum-card' }, [
-				E('div', {}, [
-					E('div', { 'class': 'pon-sum-label' }, _('Rx Budget Margin')),
-					E('div', { 'class': 'pon-sum-sub' }, _('Above -28.5 dBm'))
-				]),
-				sumMarginVal
-			]),
-			E('div', { 'class': 'pon-sum-card' }, [
-				E('div', {}, [
-					E('div', { 'class': 'pon-sum-label' }, _('Module Health')),
-					E('div', { 'class': 'pon-sum-sub' }, _('Transceiver status'))
-				]),
-				sumHealthVal
-			])
-		]);
 
 		var cards = METRICS.map(function (m) {
 			var r = {
@@ -506,7 +408,7 @@ return view.extend({
 				unit: E('span', { 'class': 'pon-unit' }, m.unit),
 				chip: E('span', { 'class': 'pon-chip' }),
 				mark: E('div', { 'class': 'pon-mark' }),
-				bar: E('div', { 'class': 'pon-bar', 'title': m.min + ' – ' + m.max + ' ' + m.unit })
+				bar: E('div', { 'class': 'pon-bar', 'title': _('Safe: %s %s').format(m.safeLabel, m.unit) })
 			};
 			var ico = E('span', { 'class': 'pon-ico' });
 			ico.innerHTML = m.icon;
@@ -519,10 +421,8 @@ return view.extend({
 			r.card.appendChild(r.bar);
 			r.card.appendChild(E('div', { 'class': 'pon-scale' }, [
 				E('span', String(m.min)),
-				E('span', { 'class': 'pon-scale-safe' }, m.safeLabel),
 				E('span', String(m.max))
 			]));
-			r.card.appendChild(E('div', { 'class': 'pon-hint' }, m.hint));
 			grid.appendChild(r.card);
 			return r;
 		});
@@ -566,43 +466,6 @@ return view.extend({
 			});
 		}
 
-		function paintSummary(d, ok, stale, pending) {
-			if (!ok) {
-				setText(sumLinkVal, pending ? '--' : _('Offline'));
-				setClass(sumLinkVal, 'pon-sum-val' + (pending ? '' : ' crit'));
-				setText(sumMarginVal, '--');
-				setClass(sumMarginVal, 'pon-sum-val');
-				setText(sumHealthVal, pending ? '--' : _('Offline'));
-				setClass(sumHealthVal, 'pon-sum-val' + (pending ? '' : ' crit'));
-				return;
-			}
-
-			var rx = isFiniteNumber(d.rx_power) ? d.rx_power : null;
-			if (rx === null) {
-				setText(sumLinkVal, _('No Light'));
-				setClass(sumLinkVal, 'pon-sum-val crit');
-				setText(sumMarginVal, '--');
-				setClass(sumMarginVal, 'pon-sum-val');
-			} else {
-				var rxGood = (rx >= -28.5 && rx < -8);
-				var rxWarn = (rx >= -30.5 && rx < -28.5);
-				setText(sumLinkVal, rxGood ? _('Active') : (rx >= -8 ? _('Overload') : _('Degraded')));
-				setClass(sumLinkVal, 'pon-sum-val ' + (rxGood ? 'ok' : (rxWarn ? 'warn' : 'crit')));
-				var margin = rx - (-28.5);
-				setText(sumMarginVal, (margin >= 0 ? '+' : '') + margin.toFixed(2) + ' dB');
-				setClass(sumMarginVal, 'pon-sum-val ' + (rx >= -8 ? 'crit' : (margin >= 2 ? 'ok' : (margin >= 0 ? 'warn' : 'crit'))));
-			}
-
-			if (stale) {
-				setText(sumHealthVal, _('Stale'));
-				setClass(sumHealthVal, 'pon-sum-val warn');
-			} else {
-				var hLvl = (worst === 'na') ? 'ok' : worst;
-				setText(sumHealthVal, { ok: _('Nominal'), warn: _('Warning'), crit: _('Critical'), na: _('Nominal') }[worst] || _('Nominal'));
-				setClass(sumHealthVal, 'pon-sum-val ' + hLvl);
-			}
-		}
-
 		function paintStatus() {
 			var d = last && last.d;
 			var ok = !!(d && d.ok);
@@ -635,7 +498,6 @@ return view.extend({
 			setText(updated, ok
 				? _('Updated %s ago').format(formatAge(age))
 				: (pending ? _('Contacting the ONT…') : _('Last attempt failed')));
-			paintSummary(d, ok, stale, pending);
 		}
 
 		function paintAll() {
@@ -715,22 +577,14 @@ return view.extend({
 		return E('div', { 'class': 'cbi-map pon ' + (isDark ? 'pon-dark' : 'pon-light') }, [
 			E('style', CSS),
 			E('div', { 'class': 'pon-title-bar' }, [
-				E('div', {}, [
-					E('h2', { 'name': 'content' }, [
-						_('PON Optical Status'),
-						E('span', { 'class': 'pon-badge' }, 'GPON · ZTE ONT')
-					]),
-					E('div', { 'class': 'pon-descr' }, _('Live optical transceiver diagnostics from the connected ZTE ONT.'))
-				])
+				E('h2', { 'name': 'content' }, _('PON Optical Status'))
 			]),
 			E('div', { 'class': 'pon-head' }, [
 				pill,
 				E('span', { 'class': 'pon-grow' }, updated),
-				button,
-				settingsLink
+				button
 			]),
 			note,
-			summary,
 			grid
 		]);
 	},
