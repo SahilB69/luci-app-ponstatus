@@ -41,7 +41,7 @@ chmod +x install.sh
 
 Run the installer as root. It checks for LuCI, installs the backend and frontend files, creates the default configuration only if none exists, sets `/etc/config/ponstatus` to mode 600, adds installed paths to `/etc/sysupgrade.conf`, clears LuCI caches and restarts rpcd.
 
-After installation, open **Status → PON Status → Settings**, enter the ONT management IP, Telnet port (usually 23), username and password, then select **Save & Apply** and **Test connection**. The default username is `root`. Open **Overview** to view readings.
+After installation, open **Status → PON Status → Settings**, enter the ONT management IP, Telnet port (usually 23), username and password, then select **Save & Apply** and **Test Connection**. The default username is `root`. Open **Overview** to view readings.
 
 To remove manually installed application files while keeping the configuration, run from the extracted source directory:
 

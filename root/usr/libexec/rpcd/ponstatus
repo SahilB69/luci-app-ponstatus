@@ -44,7 +44,14 @@ is_int() {
 	case "${1#-}" in
 	''|*[!0-9]*) return 1 ;;
 	esac
-	return 0
+	[ "${#1}" -le 6 ] && [ "$1" -ge -32768 ] && [ "$1" -le 65535 ]
+}
+
+is_u16() {
+	case "$1" in
+	''|*[!0-9]*) return 1 ;;
+	esac
+	[ "${#1}" -le 5 ] && [ "$1" -le 65535 ]
 }
 
 read_state() {
@@ -89,6 +96,18 @@ write_lock_meta() {
 	printf '%s\n' "$$" > "$LOCK/owner"
 }
 
+lock_is_stale() {
+	_t=
+	{ read -r _t < "$LOCK/ts"; } 2>/dev/null
+	now
+	if [ -n "$_t" ]; then
+		[ $((NOW - _t)) -gt "$STALE_LOCK" ]
+		return
+	fi
+	# Recover if creator was killed before writing ts (directory older than 1 minute).
+	find "$LOCK" -maxdepth 0 -mmin +1 2>/dev/null | grep -q .
+}
+
 take_lock() {
 	if mkdir "$LOCK" 2>/dev/null; then
 		now
@@ -96,19 +115,21 @@ take_lock() {
 		return 0
 	fi
 
-	_t=
-	{ read -r _t < "$LOCK/ts"; } 2>/dev/null
-	now
-	if [ -z "$_t" ] || [ $((NOW - _t)) -le "$STALE_LOCK" ]; then
-		return 1
-	fi
+	lock_is_stale || return 1
 
-	rm -rf "$LOCK"
-	if mkdir "$LOCK" 2>/dev/null; then
-		write_lock_meta "$NOW"
-		return 0
+	# Serialize stale-lock reclamation so two callers cannot wipe a fresh lock.
+	mkdir "$LOCK.gc" 2>/dev/null || return 1
+	_stolen=0
+	if lock_is_stale; then
+		rm -rf "$LOCK"
+		if mkdir "$LOCK" 2>/dev/null; then
+			now
+			write_lock_meta "$NOW"
+			_stolen=1
+		fi
 	fi
-	return 1
+	rmdir "$LOCK.gc" 2>/dev/null || :
+	[ "$_stolen" = 1 ]
 }
 
 wait_refresh() {
@@ -175,7 +196,7 @@ session() {
 	nc "$HOST" "$PORT" < "$IN" >> "$OUT" 2>/dev/null &
 	NC=$!
 
-	if ! wait_for "ogin: *\$|$PROMPT" "$PROMPT_TIMEOUT" last; then
+	if ! wait_for "ogin: *\$|assword: *\$|$PROMPT" "$PROMPT_TIMEOUT" last; then
 		if [ -s "$OUT" ]; then
 			SERR=nodata
 		else
@@ -189,12 +210,13 @@ session() {
 		: > "$OUT"
 		send "$USER" || { SERR=unreachable; return 1; }
 		wait_for "assword: *\$|$PROMPT" "$AUTH_TIMEOUT" last || { SERR=nodata; return 1; }
-		if clean | last_line | grep -qE 'assword: *$'; then
-			: > "$OUT"
-			send "$PASS" || { SERR=unreachable; return 1; }
-			wait_for "$PROMPT|ogin: *\$" "$AUTH_TIMEOUT" last
-			clean | last_line | grep -qE "$PROMPT" || { SERR=auth; return 1; }
-		fi
+	fi
+
+	if clean | last_line | grep -qE 'assword: *$'; then
+		: > "$OUT"
+		send "$PASS" || { SERR=unreachable; return 1; }
+		wait_for "$PROMPT|ogin: *\$|assword: *\$" "$AUTH_TIMEOUT" last
+		clean | last_line | grep -qE "$PROMPT" || { SERR=auth; return 1; }
 	fi
 
 	: > "$OUT"
@@ -268,8 +290,12 @@ refresh() {
 	TXR=$(val TXPower)
 	RXR=$(val RXPower)
 
-	for _v in "$T" "$V" "$B" "$TXR" "$RXR"; do
-		if ! is_int "$_v"; then
+	if ! is_int "$T"; then
+		record_error nodata
+		return
+	fi
+	for _v in "$V" "$B" "$TXR" "$RXR"; do
+		if ! is_u16 "$_v"; then
 			record_error nodata
 			return
 		fi

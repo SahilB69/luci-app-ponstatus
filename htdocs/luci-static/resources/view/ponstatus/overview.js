@@ -7,10 +7,10 @@ var POLL_SECONDS = 10;
 var STALE_AFTER = 30;
 var RANK = { na: 0, ok: 1, warn: 2, crit: 3 };
 var TINT = {
-	ok: 'rgba(148, 163, 184, .22)',
-	warn: 'rgba(245, 158, 11, .35)',
-	crit: 'rgba(244, 63, 94, .35)',
-	na: 'rgba(148, 163, 184, .14)'
+	ok: 'var(--pon-track-ok)',
+	warn: 'var(--pon-track-warn)',
+	crit: 'var(--pon-track-crit)',
+	na: 'var(--pon-track-na)'
 };
 
 function icon(paths) {
@@ -53,7 +53,6 @@ var METRICS = [
 	{
 		id: 'rx_power',
 		title: _('Rx Power'),
-		hint: _('Optical power received from the OLT'),
 		unit: 'dBm',
 		dec: 2,
 		min: -35,
@@ -71,7 +70,6 @@ var METRICS = [
 	{
 		id: 'tx_power',
 		title: _('Tx Power'),
-		hint: _('Optical power sent to the OLT'),
 		unit: 'dBm',
 		dec: 2,
 		min: -2,
@@ -88,10 +86,9 @@ var METRICS = [
 	{
 		id: 'temperature',
 		title: _('Temperature'),
-		hint: _('Optical transceiver module'),
 		unit: '°C',
 		dec: 1,
-		min: 0,
+		min: -10,
 		max: 100,
 		safeLabel: '-10..70',
 		icon: icon('<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/>'),
@@ -105,7 +102,6 @@ var METRICS = [
 	{
 		id: 'voltage',
 		title: _('Supply Voltage'),
-		hint: _('Transceiver supply rail'),
 		unit: 'V',
 		dec: 3,
 		min: 3.0,
@@ -123,7 +119,6 @@ var METRICS = [
 	{
 		id: 'bias_current',
 		title: _('Tx Bias Current'),
-		hint: _('Laser diode bias'),
 		unit: 'mA',
 		dec: 1,
 		min: 0,
@@ -157,14 +152,23 @@ var CSS = [
 	'  --pon-line-soft: rgba(255, 255, 255, .07);',
 	'  --pon-marker-ring: #0f172a;',
 	'  --pon-accent: #2dd4bf;',
+	'  --pon-btn-bg: #0d9488;',
+	'  --pon-btn-border: #0f766e;',
+	'  --pon-btn-hover: #0f766e;',
 	'  --pon-ok: #5ec28b;',
 	'  --pon-ok-bg: rgba(94, 194, 139, .12);',
 	'  --pon-warn: #fbbf24;',
 	'  --pon-warn-bg: rgba(251, 191, 36, .13);',
+	'  --pon-warn-border: rgba(245, 158, 11, .35);',
 	'  --pon-crit: #f43f5e;',
 	'  --pon-crit-bg: rgba(244, 63, 94, .13);',
+	'  --pon-crit-border: rgba(244, 63, 94, .4);',
 	'  --pon-na: #94a3b8;',
 	'  --pon-na-bg: rgba(148, 163, 184, .12);',
+	'  --pon-track-ok: rgba(148, 163, 184, .22);',
+	'  --pon-track-warn: rgba(245, 158, 11, .35);',
+	'  --pon-track-crit: rgba(244, 63, 94, .35);',
+	'  --pon-track-na: rgba(148, 163, 184, .14);',
 	'}',
 	'.pon.pon-light {',
 	'  --pon-text: #0f172a;',
@@ -176,14 +180,23 @@ var CSS = [
 	'  --pon-line-soft: #f1f5f9;',
 	'  --pon-marker-ring: #ffffff;',
 	'  --pon-accent: #0d9488;',
+	'  --pon-btn-bg: #0d9488;',
+	'  --pon-btn-border: #0f766e;',
+	'  --pon-btn-hover: #0f766e;',
 	'  --pon-ok: #1e8e5a;',
 	'  --pon-ok-bg: rgba(30, 142, 90, .09);',
 	'  --pon-warn: #d97706;',
 	'  --pon-warn-bg: rgba(217, 119, 6, .1);',
+	'  --pon-warn-border: rgba(217, 119, 6, .35);',
 	'  --pon-crit: #dc2626;',
 	'  --pon-crit-bg: rgba(220, 38, 38, .1);',
+	'  --pon-crit-border: rgba(220, 38, 38, .35);',
 	'  --pon-na: #64748b;',
 	'  --pon-na-bg: #f1f5f9;',
+	'  --pon-track-ok: rgba(15, 23, 42, .14);',
+	'  --pon-track-warn: rgba(217, 119, 6, .32);',
+	'  --pon-track-crit: rgba(220, 38, 38, .3);',
+	'  --pon-track-na: rgba(15, 23, 42, .08);',
 	'}',
 	'.pon-title-bar { margin-bottom: 12px; }',
 	'.pon-title-bar h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--pon-text); }',
@@ -238,8 +251,8 @@ var CSS = [
 	'  box-sizing: border-box;',
 	'  line-height: 1 !important;',
 	'}',
-	'.pon-btn-primary { background: #0d9488 !important; border: 1px solid #0f766e !important; color: #fff !important; }',
-	'.pon-btn-primary:hover:not(:disabled) { background: #0f766e !important; }',
+	'.pon-btn-primary { background: var(--pon-btn-bg) !important; border: 1px solid var(--pon-btn-border) !important; color: #fff !important; }',
+	'.pon-btn-primary:hover:not(:disabled) { background: var(--pon-btn-hover) !important; }',
 	'.pon-btn:disabled { opacity: .55; cursor: not-allowed; }',
 	'.pon-btn:focus-visible { outline: 2px solid var(--pon-accent); outline-offset: 2px; }',
 	'.pon-note {',
@@ -267,8 +280,8 @@ var CSS = [
 	'  transition: opacity .25s ease, border-color .2s ease;',
 	'}',
 	'.pon-card:hover { border-color: var(--pon-line-hover); }',
-	'.pon-card.lvl-warn { border-color: rgba(245, 158, 11, .35); }',
-	'.pon-card.lvl-crit { border-color: rgba(244, 63, 94, .4); }',
+	'.pon-card.lvl-warn { border-color: var(--pon-warn-border); }',
+	'.pon-card.lvl-crit { border-color: var(--pon-crit-border); }',
 	'.pon-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }',
 	'.pon-ico {',
 	'  display: inline-flex;',
@@ -383,6 +396,7 @@ return view.extend({
 	render: function () {
 		var last = null;
 		var busy = null;
+		var pendingForce = false;
 		var worst = 'na';
 		var isDark = detectDarkTheme();
 
@@ -391,7 +405,7 @@ return view.extend({
 			E('i', { 'aria-hidden': 'true' }),
 			pillText
 		]);
-		var updated = E('span', { 'class': 'pon-updated' });
+		var updated = E('span', { 'class': 'pon-updated pon-grow' });
 		var note = E('div', { 'class': 'pon-note', 'role': 'alert' });
 		var grid = E('div', { 'class': 'pon-grid' });
 		var button = E('button', {
@@ -476,7 +490,11 @@ return view.extend({
 
 			setClass(grid, 'pon-grid' + (stale ? ' stale' : '') + (!ok && !pending ? ' offline' : ''));
 
-			if (ok && !stale) {
+			if (ok && d.error) {
+				var errLvl = (worst === 'crit') ? 'crit' : 'warn';
+				setClass(pill, 'pon-pill ' + errLvl);
+				setText(pillText, errLvl === 'crit' ? _('Critical') : _('Warning'));
+			} else if (ok && !stale) {
 				var pillLevel = (worst === 'na') ? 'ok' : worst;
 				setClass(pill, 'pon-pill ' + pillLevel);
 				setText(pillText, {
@@ -522,8 +540,14 @@ return view.extend({
 		}
 
 		function update(force) {
-			if (busy)
+			if (busy) {
+				if (force) {
+					pendingForce = true;
+					button.disabled = true;
+					setText(button, _('Refreshing…'));
+				}
 				return busy;
+			}
 			if (document.hidden && !force)
 				return Promise.resolve();
 			if (force) {
@@ -539,9 +563,13 @@ return view.extend({
 					last = { d: d, at: Date.now() };
 				}
 				busy = null;
+				paintAll();
+				if (pendingForce) {
+					pendingForce = false;
+					return update(true);
+				}
 				button.disabled = false;
 				setText(button, _('Refresh'));
-				paintAll();
 			}
 
 			busy = api.read(force).then(finish, function () {
@@ -555,32 +583,43 @@ return view.extend({
 
 		poll.add(function () { return update(false); }, POLL_SECONDS);
 		var wasMounted = false;
-		var ticker = window.setInterval(function () {
-			if (typeof pill.isConnected === 'boolean') {
-				if (pill.isConnected) {
-					wasMounted = true;
-				} else if (wasMounted) {
-					window.clearInterval(ticker);
-					return;
-				}
+		var ticker = null;
+		function teardown() {
+			if (ticker !== null) {
+				window.clearInterval(ticker);
+				ticker = null;
 			}
+			document.removeEventListener('visibilitychange', onVisibility);
+			window.removeEventListener('pagehide', teardown);
+		}
+		function checkMounted() {
+			if (typeof pill.isConnected !== 'boolean')
+				return true;
+			if (pill.isConnected) {
+				wasMounted = true;
+				return true;
+			}
+			if (wasMounted) {
+				teardown();
+				return false;
+			}
+			return false;
+		}
+		ticker = window.setInterval(function () {
+			if (!checkMounted())
+				return;
 			if (!document.hidden)
 				paintStatus();
 		}, 1000);
 		function onVisibility() {
-			if (wasMounted && typeof pill.isConnected === 'boolean' && !pill.isConnected) {
-				document.removeEventListener('visibilitychange', onVisibility);
+			if (!checkMounted())
 				return;
-			}
 			if (!document.hidden) {
 				paintStatus();
 				update(false);
 			}
 		}
-		window.addEventListener('pagehide', function () {
-			window.clearInterval(ticker);
-			document.removeEventListener('visibilitychange', onVisibility);
-		});
+		window.addEventListener('pagehide', teardown);
 		document.addEventListener('visibilitychange', onVisibility);
 
 		return E('div', { 'class': 'cbi-map pon ' + (isDark ? 'pon-dark' : 'pon-light') }, [
@@ -590,7 +629,7 @@ return view.extend({
 			]),
 			E('div', { 'class': 'pon-head' }, [
 				pill,
-				E('span', { 'class': 'pon-grow' }, updated),
+				updated,
 				button
 			]),
 			note,

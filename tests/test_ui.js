@@ -83,13 +83,39 @@ function installGlobals(rpcResponseRef, notifications, pollCallbacks) {
 	};
 	global.document = {
 		hidden: false,
+		_listeners: {},
 		createTextNode: (t) => String(t),
-		addEventListener: () => {}
+		addEventListener: (ev, fn) => {
+			(global.document._listeners[ev] = global.document._listeners[ev] || []).push(fn);
+		},
+		removeEventListener: (ev, fn) => {
+			const list = global.document._listeners[ev];
+			if (!list) return;
+			const idx = list.indexOf(fn);
+			if (idx >= 0) list.splice(idx, 1);
+		}
 	};
 	global.window = {
-		setInterval: () => 1,
-		clearInterval: () => {},
-		addEventListener: () => {}
+		_listeners: {},
+		_intervals: {},
+		_nextInterval: 1,
+		setInterval: (fn) => {
+			const id = global.window._nextInterval++;
+			global.window._intervals[id] = fn;
+			return id;
+		},
+		clearInterval: (id) => {
+			delete global.window._intervals[id];
+		},
+		addEventListener: (ev, fn) => {
+			(global.window._listeners[ev] = global.window._listeners[ev] || []).push(fn);
+		},
+		removeEventListener: (ev, fn) => {
+			const list = global.window._listeners[ev];
+			if (!list) return;
+			const idx = list.indexOf(fn);
+			if (idx >= 0) list.splice(idx, 1);
+		}
 	};
 
 	const modules = {
@@ -255,6 +281,70 @@ async function run() {
 	assert.strictEqual(note.hidden, false);
 	assert.ok(note.className.includes('crit'));
 	assert.ok(note.children.some((c) => c.attrs && c.attrs.href === '/cgi-bin/luci/admin/status/ponstatus/settings'));
+
+	/* Cached good reading with refresh error should show Warning pill, not Healthy */
+	const pill = head.children[0];
+	rpcResponseRef.current = () => Promise.resolve({
+		ok: true,
+		age: 2,
+		temperature: 44.8,
+		voltage: 3.214,
+		bias_current: 14.8,
+		tx_power: 2.44,
+		rx_power: -27.21,
+		error: 'unreachable'
+	});
+	await pollCallbacks[0].fn();
+	assert.ok(pill.className.includes('warn'));
+	assert.strictEqual(pill.children[1].textContent, 'Warning');
+	assert.strictEqual(note.hidden, false);
+
+	/* Manual Refresh clicked while a background poll is in flight triggers a forced read */
+	let calls = [];
+	let resolveFirst;
+	rpcResponseRef.current = () => {
+		calls.push(calls.length);
+		if (calls.length === 1) {
+			return new Promise((r) => { resolveFirst = r; });
+		}
+		return Promise.resolve({
+			ok: true,
+			age: 0,
+			temperature: 45.0,
+			voltage: 3.214,
+			bias_current: 14.8,
+			tx_power: 2.44,
+			rx_power: -26.50
+		});
+	};
+	const pollPromise = pollCallbacks[0].fn();
+	const clickPromise = head.children[2].attrs.click();
+	assert.strictEqual(head.children[2].disabled, true);
+	resolveFirst({
+		ok: true,
+		age: 10,
+		temperature: 44.8,
+		voltage: 3.214,
+		bias_current: 14.8,
+		tx_power: 2.44,
+		rx_power: -27.21
+	});
+	await Promise.all([pollPromise, clickPromise]);
+	assert.strictEqual(calls.length, 2);
+	assert.strictEqual(rxCard.children[1].children[0].textContent, '-26.50');
+	assert.strictEqual(head.children[2].disabled, false);
+
+	/* Unmount cleanup removes ticker, visibilitychange, and pagehide listeners */
+	pill.isConnected = true;
+	Object.values(global.window._intervals).forEach((fn) => fn());
+	assert.strictEqual(Object.keys(global.window._intervals).length, 1);
+	assert.strictEqual((global.document._listeners.visibilitychange || []).length, 1);
+	assert.strictEqual((global.window._listeners.pagehide || []).length, 1);
+	pill.isConnected = false;
+	Object.values(global.window._intervals).forEach((fn) => fn());
+	assert.strictEqual(Object.keys(global.window._intervals).length, 0);
+	assert.strictEqual((global.document._listeners.visibilitychange || []).length, 0);
+	assert.strictEqual((global.window._listeners.pagehide || []).length, 0);
 
 	/* Settings view smoke tests */
 	const settings = loadLuciModule('htdocs/luci-static/resources/view/ponstatus/settings.js', modules);

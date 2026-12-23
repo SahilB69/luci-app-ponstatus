@@ -23,7 +23,7 @@ See [INSTALL.md](INSTALL.md) for source installation, package installation and b
 
 ## Configure
 
-In LuCI, open **Status → PON Status → Settings**. Enter the ONT management IP, Telnet port, username and password, then select **Save & Apply** and **Test connection**. The default username is `root`. Existing configuration is preserved during upgrades; credentials are stored in `/etc/config/ponstatus` with mode 600.
+In LuCI, open **Status → PON Status → Settings**. Enter the ONT management IP, Telnet port, username and password, then select **Save & Apply** and **Test Connection**. The default username is `root`. Existing configuration is preserved during upgrades; credentials are stored in `/etc/config/ponstatus` with mode 600.
 
 ## Behavior
 

@@ -4,7 +4,7 @@
 Usage:
   mock_ont.py MODE PORT CONNFILE
 
-Modes: ok | badauth | nologin | nopass | silent | dark | cold | badoutput
+Modes: ok | badauth | nologin | nopass | passonly | silent | dark | cold | badoutput | negvolt
 """
 import socketserver
 import sys
@@ -33,6 +33,8 @@ def build_output():
         return PARAM_TEMPLATE % (b"65280", b"32136", b"7400", b"0", b"19")
     if MODE == "badoutput":
         return PARAM_TEMPLATE % (b"NaN", b"32136", b"7400", b"17553", b"19")
+    if MODE == "negvolt":
+        return PARAM_TEMPLATE % (b"11477", b"-10", b"7400", b"17553", b"19")
     return PARAM_TEMPLATE % (b"11477", b"32136", b"7400", b"17553", b"19")
 
 
@@ -46,7 +48,14 @@ class Handler(socketserver.StreamRequestHandler):
                 time.sleep(30)
                 return
 
-            if MODE != "nologin":
+            if MODE == "passonly":
+                w(IAC + b"\r\nPassword:")
+                while True:
+                    pw = self.rfile.readline().strip()
+                    if pw == b"secret":
+                        break
+                    w(b"\r\nLogin incorrect\r\nPassword:")
+            elif MODE != "nologin":
                 w(IAC + b"\r\nF670L\r\n\r\nLogin:")
                 while True:
                     if not self.rfile.readline().strip():

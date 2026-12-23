@@ -117,9 +117,11 @@ stop
 
 start nologin;   out=$(call); check "shell without login" "$GOOD" "$out"; stop
 start nopass;    out=$(call); check "login without password prompt" "$GOOD" "$out"; stop
+start passonly;  out=$(call); check "password-only prompt" "$GOOD" "$out"; stop
 start dark;      out=$(call); check "no rx light -> null" '"rx_power":null' "$out"; stop
 start cold;      out=$(call); check "negative temp & tx off -> null" '"temperature":-1\.0.*"tx_power":null' "$out"; stop
 start badoutput; out=$(call); check "non-numeric telemetry -> nodata" '"ok":false,"error":"nodata"' "$out"; stop
+start negvolt;   out=$(call); check "negative unsigned field -> nodata" '"ok":false,"error":"nodata"' "$out"; stop
 start badauth;   out=$(call); check "wrong password -> auth" '"ok":false,"error":"auth"' "$out"; stop
 
 start ok
