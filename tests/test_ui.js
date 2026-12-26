@@ -352,9 +352,9 @@ async function run() {
 	const settings = loadLuciModule('htdocs/luci-static/resources/view/ponstatus/settings.js', modules);
 	const map = await settings.render();
 	const options = map.sections[0].options;
-	assert.deepStrictEqual(options.map((o) => o.key), ['host', 'port', 'user', 'pass', '_test']);
+	assert.deepStrictEqual(options.map((o) => o.key), ['host', 'model', 'port', 'user', 'pass', '_test']);
 
-	const testBtn = options[4];
+	const testBtn = options[5];
 	rpcResponseRef.current = () => Promise.resolve({ ok: true, rx_power: null, temperature: null });
 	await testBtn.onclick();
 	assert.strictEqual(notifications[0].type, 'info');
