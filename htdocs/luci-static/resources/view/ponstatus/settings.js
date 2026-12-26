@@ -23,15 +23,23 @@ return view.extend({
 		o.placeholder = '192.168.1.1';
 		o.rmempty = false;
 
+		o = s.option(form.ListValue, 'model', _('ONT Model'),
+			_('Optical diagnostics backend. Auto detects ZTE (opticaltst) or Realtek/GX Earth 2022 (diag).'));
+		o.value('auto', _('Auto-detect'));
+		o.value('zte', _('ZTE (opticaltst)'));
+		o.value('earth2022', _('GX Earth 2022 / Realtek (diag)'));
+		o.default = 'auto';
+		o.rmempty = false;
+
 		o = s.option(form.Value, 'port', _('Telnet Port'),
-			_('TCP port for the ONT Telnet management interface.'));
+			_('TCP port for the ONT Telnet management interface (23 for ZTE, 56090 for Earth 2022).'));
 		o.datatype = 'port';
 		o.default = '23';
 		o.placeholder = '23';
 		o.rmempty = false;
 
 		o = s.option(form.Value, 'user', _('Username'),
-			_('ONT Telnet login username, typically root.'));
+			_('ONT Telnet login username (typically root for ZTE, admin for Earth 2022).'));
 		o.default = 'root';
 		o.placeholder = 'root';
 		o.rmempty = false;
