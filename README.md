@@ -1,13 +1,17 @@
 # luci-app-ponstatus
 
-A LuCI page at **Status → PON Status** showing optical Rx/Tx power, module temperature, supply voltage and Tx bias current for compatible ZTE ONTs. Developed for the ZTE F670L; readings come from `opticaltst -getpara` over the ONT's Telnet management interface.
+A LuCI page at **Status → PON Status** showing optical Rx/Tx power, module temperature, supply voltage and Tx bias current for compatible **ZTE** and **GX Earth 2022 / Realtek** ONTs over Telnet.
+
+- **ZTE ONTs (e.g., F670L):** reads diagnostics via `opticaltst -getpara`.
+- **GX Earth 2022 / Realtek ONTs:** reads diagnostics via `diag pon get transceiver ...`.
+- **Auto-detect (default):** tries `opticaltst -getpara` first and falls back to Realtek `diag` on the same Telnet session.
 
 ## Requirements
 
 - OpenWrt with LuCI.
 - BusyBox `nc` and `mkfifo`.
-- Network access from the router to the ONT's management IP and Telnet port (usually 23).
-- A ZTE ONT/firmware that supports `opticaltst -getpara`; compatibility with other models is not guaranteed.
+- Network access from the router to the ONT's management IP and Telnet port (usually `23` on ZTE, `56090` on GX Earth 2022).
+- A compatible ONT/firmware supporting either `opticaltst -getpara` or `diag pon get transceiver`.
 
 ## Install
 
@@ -23,7 +27,7 @@ See [INSTALL.md](INSTALL.md) for source installation, package installation and b
 
 ## Configure
 
-In LuCI, open **Status → PON Status → Settings**. Enter the ONT management IP, Telnet port, username and password, then select **Save & Apply** and **Test Connection**. The default username is `root`. Existing configuration is preserved during upgrades; credentials are stored in `/etc/config/ponstatus` with mode 600.
+In LuCI, open **Status → PON Status → Settings**. Select the **ONT Model** (`Auto-detect`, `ZTE (opticaltst)`, or `GX Earth 2022 / Realtek (diag)`), enter the ONT management IP, Telnet port (`23` for ZTE, `56090` for GX Earth 2022), username (`root` for ZTE, `admin` for GX Earth 2022) and password, then select **Save & Apply** and **Test Connection**. Existing configuration is preserved during upgrades; credentials are stored in `/etc/config/ponstatus` with mode 600.
 
 ## Behavior
 
@@ -35,7 +39,7 @@ In LuCI, open **Status → PON Status → Settings**. Enter the ONT management I
 
 - **No reading:** run `ubus call ponstatus get '{"force":true}'` over SSH.
 - **Cannot connect:** check the router's route to the ONT, management IP and Telnet port.
-- **Unexpected/missing values:** confirm that the ONT firmware supports `opticaltst -getpara`.
+- **Unexpected/missing values:** confirm that the ONT firmware supports `opticaltst -getpara` or `diag pon get transceiver`, or set **ONT Model** explicitly under Settings.
 
 ## Development
 
