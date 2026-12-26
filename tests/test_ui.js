@@ -139,7 +139,8 @@ function installGlobals(rpcResponseRef, notifications, pollCallbacks) {
 				this.section = (_cls, name, type) => {
 					const sec = { name, type, options: [] };
 					sec.option = (_optCls, key, label, optDescr) => {
-						const opt = { key, label, optDescr };
+						const opt = { key, label, optDescr, values: [] };
+						opt.value = (valKey, valLabel) => { opt.values.push([valKey, valLabel]); };
 						sec.options.push(opt);
 						return opt;
 					};
@@ -150,6 +151,7 @@ function installGlobals(rpcResponseRef, notifications, pollCallbacks) {
 			},
 			NamedSection: function () {},
 			Value: function () {},
+			ListValue: function () {},
 			Button: function () {}
 		}
 	};
